@@ -622,10 +622,10 @@ namespace k_canvas
         void DrawPath(const kPath &path, const kPen *pen, const kBrush *brush, const kTransform &transform);
         void DrawBitmap(const kBitmap &bitmap, const kPoint &origin, kScalar sourcealpha = 1.0f);
         void DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kPoint &source, const kSize &size, kScalar sourcealpha = 1.0f);
-        void DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kScalar sourcealpha = 1.0f);
-        void DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin);
-        void DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin, const kPoint &source, const kSize &size);
-        void DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize);
+        void DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation = kImageInterpolation::Linear, kScalar sourcealpha = 1.0f);
+        void DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin);
+        void DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin, const kPoint &source, const kSize &size);
+        void DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation = kImageInterpolation::Linear);
 
         // simple text drawing 
         void Text(const kPoint &p, const char *text, int count, const kFont &font, const kBrush &brush, kTextOrigin origin = kTextOrigin::Top);

@@ -526,7 +526,7 @@ bool kCanvasImplD2D::BindToPrinter(kPrinter printer)
 
 bool kCanvasImplD2D::BindToContext(kContext context, const kRectInt *rect)
 {
-    if (boundDC) {
+    if (boundDC || P_RT == nullptr) {
         return false;
     }
 
@@ -729,19 +729,21 @@ void kCanvasImplD2D::DrawPath(const kPathImpl *path, const kPenBase *pen, const 
     tp->Release();
 }
 
-void kCanvasImplD2D::DrawBitmap(const kBitmapImpl *bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, float sourcealpha)
+void kCanvasImplD2D::DrawBitmap(const kBitmapImpl *bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation, float sourcealpha)
 {
     const kBitmapImplD2D *p = reinterpret_cast<const kBitmapImplD2D*>(bitmap);
     P_RT->DrawBitmap(
         p->p_bitmap,
         r2rD2D(kRect(origin, destsize)),
         sourcealpha,
-        D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
+        interpolation == kImageInterpolation::Linear ?
+            D2D1_BITMAP_INTERPOLATION_MODE_LINEAR :
+            D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR,
         r2rD2D(kRect(source, sourcesize))
     );
 }
 
-void kCanvasImplD2D::DrawMask(const kBitmapImpl *mask, kBrushBase *brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize)
+void kCanvasImplD2D::DrawMask(const kBitmapImpl *mask, const kBrushBase *brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation)
 {
     const kBitmapImplD2D *p = reinterpret_cast<const kBitmapImplD2D*>(mask);
 
@@ -1431,7 +1433,11 @@ CanvasFactoryD2D::CanvasFactoryD2D() :
         props.usage = D2D1_RENDER_TARGET_USAGE_NONE;
 
         p_factory->CreateDCRenderTarget(&props, &p_rt);
-        p_rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+
+        if (p_rt) {
+            //p_rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+            p_rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+        }
     }
 
     DWriteCreateFactoryPtr DWriteCreateFactory = DWriteCreateFactoryPtr(

@@ -175,7 +175,7 @@ bool kCanvasImplCairo::BindToBitmap(const kBitmapImpl *target, const kRectInt *r
     if (rect) {
         bounds = *rect;
     } else {
-        bounds = kRectInt(0, 0, bitmap->p_width, bitmap->p_height);
+        bounds = kRectInt(0, 0, int(bitmap->p_width), int(bitmap->p_height));
     }
 
     return true;
@@ -399,7 +399,7 @@ void kCanvasImplCairo::DrawPath(const kPathImpl *path, const kPenBase *pen, cons
     FillAndStroke(pen, brush);
 }
 
-void kCanvasImplCairo::DrawBitmap(const kBitmapImpl *bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, float sourcealpha)
+void kCanvasImplCairo::DrawBitmap(const kBitmapImpl *bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation, float sourcealpha)
 {
     const kBitmapImplCairo *bmp = static_cast<const kBitmapImplCairo*>(bitmap);
 
@@ -425,7 +425,7 @@ void kCanvasImplCairo::DrawBitmap(const kBitmapImpl *bitmap, const kPoint &origi
     cairo_pattern_destroy(p);
 }
 
-void kCanvasImplCairo::DrawMask(const kBitmapImpl *mask, kBrushBase *brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize)
+void kCanvasImplCairo::DrawMask(const kBitmapImpl *mask, const kBrushBase *brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation)
 {
     cairo_pattern_t *p = cairo_pattern_create_for_surface(static_cast<const kBitmapImplCairo*>(mask)->p_bitmap);
     float kx = sourcesize.width / destsize.width;

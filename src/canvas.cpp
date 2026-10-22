@@ -1101,36 +1101,36 @@ void kCanvas::DrawPath(const kPath &path, const kPen *pen, const kBrush *brush, 
 void kCanvas::DrawBitmap(const kBitmap &bitmap, const kPoint &origin, kScalar sourcealpha)
 {
     kSize sz = bitmap.size();
-    p_impl->DrawBitmap(bitmap.p_impl, origin, sz, kPoint(), sz, sourcealpha);
+    p_impl->DrawBitmap(bitmap.p_impl, origin, sz, kPoint(), sz, kImageInterpolation::Nearest, sourcealpha);
 }
 
 void kCanvas::DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kPoint &source, const kSize &size, kScalar sourcealpha)
 {
-    p_impl->DrawBitmap(bitmap.p_impl, origin, size, source, size, sourcealpha);
+    p_impl->DrawBitmap(bitmap.p_impl, origin, size, source, size, kImageInterpolation::Nearest, sourcealpha);
 }
 
-void kCanvas::DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kScalar sourcealpha)
+void kCanvas::DrawBitmap(const kBitmap &bitmap, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation, kScalar sourcealpha)
 {
-    p_impl->DrawBitmap(bitmap.p_impl, origin, destsize, source, sourcesize, sourcealpha);
+    p_impl->DrawBitmap(bitmap.p_impl, origin, destsize, source, sourcesize, interpolation, sourcealpha);
 }
 
-void kCanvas::DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin)
+void kCanvas::DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin)
 {
     brush.needResource();
     kSize sz = mask.size();
-    p_impl->DrawMask(mask.p_impl, &brush, origin, sz, kPoint(), sz);
+    p_impl->DrawMask(mask.p_impl, &brush, origin, sz, kPoint(), sz, kImageInterpolation::Nearest);
 }
 
-void kCanvas::DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin, const kPoint &source, const kSize &size)
+void kCanvas::DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin, const kPoint &source, const kSize &size)
 {
     brush.needResource();
-    p_impl->DrawMask(mask.p_impl, &brush, origin, size, source, size);
+    p_impl->DrawMask(mask.p_impl, &brush, origin, size, source, size, kImageInterpolation::Nearest);
 }
 
-void kCanvas::DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize)
+void kCanvas::DrawMask(const kBitmap &mask, const kBrush &brush, const kPoint &origin, const kSize &destsize, const kPoint &source, const kSize &sourcesize, kImageInterpolation interpolation)
 {
     brush.needResource();
-    p_impl->DrawMask(mask.p_impl, &brush, origin, destsize, source, sourcesize);
+    p_impl->DrawMask(mask.p_impl, &brush, origin, destsize, source, sourcesize, interpolation);
 }
 
 void kCanvas::Text(const kPoint &p, const char *text, int count, const kFont &font, const kBrush &brush, kTextOrigin origin)

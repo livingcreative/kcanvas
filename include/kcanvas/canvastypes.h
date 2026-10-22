@@ -460,6 +460,14 @@ namespace k_canvas
         }
     };
 
+    // kImageInterpolation
+    //      image rendering interpolation filter
+    enum class kImageInterpolation
+    {
+        Linear = 0,
+        Nearest = 1
+    };
+
 
     // forwards
     class kCanvas;
